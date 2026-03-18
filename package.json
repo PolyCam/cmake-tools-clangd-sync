@@ -1,0 +1,51 @@
+{
+  "name": "cmake-tools-clangd-sync",
+  "displayName": "CMake Tools → clangd Sync",
+  "description": "Automatically syncs clangd's compilation database with the active CMake Tools configure preset",
+  "version": "0.1.1",
+  "publisher": "PolyCam",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PolyCam/cmake-tools-clangd-sync"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "clangd",
+    "cmake",
+    "compile_commands",
+    "compilation database",
+    "c++",
+    "cmake presets"
+  ],
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=24.0.0"
+  },
+  "activationEvents": [
+    "workspaceContains:CMakePresets.json",
+    "workspaceContains:CMakeLists.txt"
+  ],
+  "main": "./out/extension.js",
+  "extensionDependencies": [
+    "ms-vscode.cmake-tools",
+    "llvm-vs-code-extensions.vscode-clangd"
+  ],
+  "packageManager": "yarn@4.13.0",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "package": "yarn build && yarn run vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.3.0",
+    "vscode-cmake-tools": "^1.0.0"
+  }
+}
